@@ -6,7 +6,7 @@
 \usepackage{tikz}
 \usetikzlibrary{positioning, tikzmark, cd}
 
-\usepackage{hyperref}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
 \newcommand{\undercomparison}[4]{%
 \begin{tikzpicture}[baseline=(eq.base)]
   \node (left) {$#1$};
@@ -370,6 +370,9 @@
 \DeclareMathOperator{\GL}{GL}
 \DeclareMathOperator{\SL}{SL}
 \DeclareMathOperator{\Sym}{Sym}
+
+\newcommand{\longhookrightarrow}{\lhook\joinrel\longrightarrow}
+\newcommand{\longtwoheadrightarrow}{\relbar\joinrel\twoheadrightarrow}
 
 % restriction
 \def\res{\mathord{\upharpoonright}}
