@@ -786,6 +786,8 @@ This is exactly the change of variables formula in multivariable calculus.
     \]
 \end{definition}
 
+Compare the definition with Definition~\ref{def:lie_deriv} for the Lie derivative of vector fields, since we now define using pullback instead of pushforward, we are using \(\phi_t\) instead of \(\phi_{-t}\) in the definition.
+
 \begin{lemma} For a \(k\)-form \(\omg\) and a smooth vector field \(X\), we have
     \begin{enumerate}
         \item \(\L_X\omg\) is linear in \(\omg\).
@@ -794,6 +796,12 @@ This is exactly the change of variables formula in multivariable calculus.
         \item \(\L_X(\omg\wed\eta) = (\L_X\omg)\wed\eta + \omg\wed(\L_X\eta)\).
     \end{enumerate}
 \end{lemma}
+
+\begin{example}
+    Let \(X = \<x,2y\>\) and \(\omg = y\,dx + x^2\,dy\) on \(\R^2\). Then \[
+        \phi_t(x,y) = (e^t x, e^{2t}y)
+    \] is the global flow of \(X\).
+\end{example}
 
 \begin{lemma}
 Under a local chart, we have \begin{align*}

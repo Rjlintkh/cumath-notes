@@ -803,7 +803,7 @@ The next question is, what happens globally? Let's look at a few examples of bad
 \begin{definition}
   Let \(M\), \(N\) be smooth manifolds and \(f:M\to N\) be a smooth map. We say \(f\) is an \emph{embedding} if \begin{itemize}
     \item \(f\) is an immersion, and
-    \item \(f:M\to f(M)\) is a homeomorphism
+    \item \(M\xrightarrow[\hspace{1.5em}]{f} f(M)\) is a homeomorphism
   \end{itemize}
   where \(f(M)\subset N\) is endowed the subspace topology.
 \end{definition}
@@ -864,7 +864,7 @@ The concept of embedding is closely related to the concept of submanifolds, whic
   \begin{align*}
     \psi_1(X_1\cap f(M))
     = Y_1\cap\psi_1(f(M))
-    = Y_1\cap\iota\circ\varphi_1(M)
+    = Y_1\cap\iota\circ\f_1(M)
     = Y_1\cap(\R^m\times\{0\}^{n-m})
   \end{align*}
 \end{proof}
@@ -876,7 +876,7 @@ Now we turn to investigate submersion in global setting.
 \begin{definition}
   Let \(M\), \(N\) be smooth manifolds and \(f:M\to N\) be a smooth map.
   \begin{itemize}
-    \item A point \(p\in M\) is a \emph{regular point} if \(df_p\) is surjective. Otherwise, we call \(p\) a \emph{singular point}, or n m\emph{regular point}. Denote by \(C\) the set of singular points of \(f\).
+    \item A point \(p\in M\) is a \emph{regular point} if \(df_p\) is surjective. Otherwise, we call \(p\) a \emph{singular point}, or a \emph{critical point}. Denote by \(C\) the set of singular points of \(f\).
     \item A point \(q\in N\) is a \emph{regular value} if all \(f^{-1}(q)\) are regular points. Otherwise, we call \(q\) a \emph{singular value}, or \emph{critical value}. Then \(f(C)\) is the set of singular values of \(f\).
   \end{itemize}
 \end{definition}
