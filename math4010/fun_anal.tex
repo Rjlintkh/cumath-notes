@@ -1341,7 +1341,7 @@ The following is the \emph{three-space property} of reflexivity.
     \]
     Since \(\ker Q_M\), \(\ker Q_X\), \(\ker Q_{X/M}\) are isometric embeddings, the exact sequence reduces to \[
         \begin{tikzcd}
-            0 \to 0\to 0 \ar{r} & \coker Q_M \ar{r} & \coker Q_X \ar{r} & \coker Q_{X/M} \ar{r} & 0.
+            0 \to 0 \to 0\to 0 \ar{r} & \coker Q_M \ar{r} & \coker Q_X \ar{r} & \coker Q_{X/M} \ar{r} & 0.
         \end{tikzcd}
     \]
     Finally, exactness gives \[
@@ -2465,7 +2465,7 @@ The following reult is extremely important, regarding this, Banach raised a ques
   Let \(Y\) be a Banach space such that every closed subspace of \(Y\) is complemented, then is \(Y\) a Hilbert space?
 \end{quotation}
 It had been believed that this was a new class, and mathematicians obtained a lot of results in this area, until Joram Lindenstrauss and Lior Tzafriri proved this class was just the class of Hilbert spaces in 1971.
-\begin{theorem}\label{thm:orthogonal_decomposition}
+\begin{theorem}[Orthogonal Decomposition]\label{thm:orthogonal_decomposition}
   Let \(M\) be a closed subspace of a Hilbert space \(H\). Then \begin{enumerate}
     \item \(M^\perp\) is also a closed subspace of \(H\);
     \item \(H = M \oplus M^\perp\)
@@ -2496,9 +2496,9 @@ It had been believed that this was a new class, and mathematicians obtained a lo
 
 This is actually Hahn-Banach separation~\ref{cor:HB_regularity}, put \(f(x) = \<x,x_0\>\) for \(x\in H\), then \(f\in H^*\).
 
-\begin{corollary}
+\begin{proposition}\label{prop:perpperp}
   Let \(M\) be a closed subspace of a Hilbert space \(H\), then \((M^\perp)^\perp = M\).
-\end{corollary}
+\end{proposition}
 \begin{proof}
   This is a standard separation argument. Firstly, the definition gives that \(M\subset (M^\perp)^\perp\). 
   If \(M\subsetneq (M^\perp)^\perp\), apply Corollary~\ref{cor:Hilb_regularity} to the Hilbert space \((M^\perp)^\perp\), there exists \[
@@ -2506,33 +2506,104 @@ This is actually Hahn-Banach separation~\ref{cor:HB_regularity}, put \(f(x) = \<
   \] so \(v\in M^\perp\), hence \(v\in (M^\perp)^\perp \cap M^\perp = \{0\}\), a contradiction.
 \end{proof}
 
-\pagebreak
-
 The Hahn-Banach extension~\ref{cor:HB_extension} guarantees such existence, however, does not provide the form of the extension. But  Hilbert spaces, we can give a very explicit form, behold:
-\begin{theorem}[Riesz Representation Theorem]
+\begin{theorem}[Riesz Representation Theorem]\label{thm:riesz_representation}
   Let \(H\) be a Hilbert space. For each \(f\in H^*\), there exists a unique \(v_f\in H\) such that \[
     f(x) = \<x,v_f\> \quad\forall x\in H
   \] with \(\|f\|_{H^*} = \|v_f\|_H\).
 \end{theorem}
 \begin{proof}
-Assume \(f\neq 0\) and by normalization that \(\|f\| = 1\). Note that \(\ker f\) is a closed subspace of \(X\), we decompose \[
-    X = (\ker f) \oplus (\ker f)^\perp.
+  If \(f = 0\), take \(v_f = 0\).
+  Assume \(f\neq 0\), since \(\ker f\) is a closed subspace of \(H\), we decompose by Theorem~\ref{thm:orthogonal_decomposition} that \[
+    H = (\ker f) \oplus (\ker f)^\perp.
   \]
-  The first isomorphism theorem \[
-    \begin{tikzcd}
-      X \ar{r}{f} \ar{d}{\pi} & \C \\
-      X/(\ker f) \ar[']{ur}{\tilde{f}} &
-    \end{tikzcd}
-  \] gives \(\dim(\ker)^\perp = \dim\C = 1\).
-  Note that \[
-    \|f\|_{X^*} = 1 \implies \|f|_{(\ker f)^\perp}\|_{((\ker f)^\perp)^*} = 1,
+
+  Put \(E := (\ker f)^\perp\). We claim that \(\|f|_E\|_{E^*} = \|f\|_{H^*}\).
+  \begin{roof}
+    Clearly \(\|f|_E\|_{E^*} \leq \|f\|_{H^*}\) since \(E\subset H\). For \(\|x\|_H = 1\), write \[
+      x = y + z, \quad y\in \ker f,\ z\in E,
+    \] then \(1 = \|x\|^2 = \|y\|^2 + \|z\|^2 \geq \|z\|^2\), therefore \[
+      |f(x)| = |f(z)| \leq \|f|_E\|_{E^*}\|z\|_H \leq \|f|_E\|_{E^*},
+    \] giving \(\|f\|_{H^*} \leq \|f|_E\|_{E^*}\). Hence \(\|f|_E\|_{E^*} = \|f\|_{H^*}\).
+  \end{roof}
+
+  Note that the first isomorphism theorem gives \[
+    \dim E = \dim(\ker f)^\perp = \dim H / \ker f = \dim \im f = 1,
+  \] so we have \(E = \C v\) for some nonzero \(v\in E\). Put \[
+    v_f := \overline{f(v)}\frac{v}{\|v\|^2},
+    \quad \|v_f\| = \frac{|f(v)|}{\|v\|}.
   \]
-  Clearly, \[
-    \|f|_{(\ker f)^\perp}\|_{((\ker f)^\perp)^*}
-    \leq \|f\|_{X^*} = 1.
-  \]
+  For \(x\in H\), write \(x = y + \a v\) with \(y\in\ker f\) and \(\a\in\C\), then we have \begin{align*}
+    \<x, v_f\> = \<y, v_f\> + \a\<v, v_f\>
+    = \a\Big\<v,\overline{f(v)}\frac{v}{\|v\|^2}\Big\>
+    = \a f(v) = f(y + \a z) = f(x).
+  \end{align*}
+
+  For uniqueness, if there exists \(w\in H\) such that \(f(x) = \<x,w\>\) for all \(x\in H\), then we have \[
+    \<x, w - v_f\> = f(x) - f(x) = 0 \quad\forall x\in H,
+  \] forcing \(w = v_f\).
+
+  Finally, since \(E = \C v\) is one dimensional, \begin{align*}
+    \|f\|_{H^*}
+    = \|f|_E\|_{E^*}
+    = \sup_{0\neq \a\in\C}\frac{|f(\a v)|}{\|\a v\|}
+    = \sup_{0\neq \a\in\C}\frac{|\a||f(v)|}{|\a|\|v\|}
+    = \frac{|f(v)|}{\|v\|} = \|v_f\|.
+  \end{align*}
 \end{proof}
 
+\begin{example}
+  Consider the Hilbert space \[
+    H = L^2(\T), \quad \<f,g\> = \frac{1}{2\pi}\int_{\T} f(z)\overline{g(z)}\,dz.
+  \]
+  Define \(\Lda:L^2(\T)\longrightarrow\C\) by \[
+    \Lda f = \int_{\T} f(z)\,dz.
+  \]
+  \begin{roof}
+    Since \(\Lda f = \<f,1\>\), we have \(\Lda\in H^*\). Note that \[
+      \ker \Lda
+      = \Big\{f\in L^2(\T) : \int_{\T} f(z)\,dz = 0\Big\}
+      = \Big\{f\in L^2(\T) : \<f,\mathbf{1}\> = 0\Big\} = (\spn\{\mathbf{1}\})^\perp,
+    \] and by Proposition~\ref{prop:perpperp}, we have \((\ker \Lda)^\perp = \spn\{\mathbf{1}\}\). Following the proof of Riesz representation theorem, we have \[
+      v_\Lda = \overline{\Lda(\mathbf{1})}\frac{\mathbf{1}}{\|\mathbf{1}\|^2} = 2\pi\mathbf{1},
+    \] hence \[
+      \|\Lda\|_{H^*} = \|v_\Lda\|_H = 2\pi.
+    \]
+  \end{roof}
+\end{example}
+
+\begin{example}\label{ex:riesz_map}
+  Define the \emph{Riesz map} \[
+    J:H\longrightarrow H^*, \quad J(v) = \<\cdot,v\>,
+  \]
+  Then \(J\) is an isometric conjugate linear isomorphism due to the Riesz representation theorem~\ref{thm:riesz_representation}. 
+  The inverse of \(J\) is then given by \[
+    \Phi:H^*\longrightarrow H, \quad \Phi(f) = v_f.
+  \]
+\end{example}
+
+\begin{proposition}
+  Equip \(H^*\) with  \[
+    \<f,g\>_{H^*} := \<\Phi(g),\Phi(f)\>_H = \<v_g,v_f\>_H \qquad \forall f,g\in H^*,
+  \] then \(H^*\) is also a Hilbert space and \(H^* = H\).
+\end{proposition}
+
+\begin{proposition}
+  Every Hilbert space \(H\) is reflexive.
+\end{proposition}
+\begin{proof}
+  Consider the Riesz maps \[
+    J_H:H\longrightarrow H^*, \qquad J_{H^*}:H^*\longrightarrow H^{**}.
+  \]
+  Then we show \(Q_H = J_{H^*}\circ J_H\), i.e.\ \(\wh{x} = J_{H^*}(J_H(x))\). Let \(f\in H^*\), write \(f = J(v_f)\) for some \(v_f\in H\), then using \(\<\cdot,\cdot\>_{H^*}\), we have \[
+    J_{H^*}(J_H(x))(f) 
+    = \<f,J_H(x)\>_{H^*}
+    = \<x,v_f\>_H
+    = f(x)
+    = Q_H(x)(f).
+  \]
+  Since \(J_H\) and \(J_{H^*}\) are isometric isomorphisms, we see \(Q_H\) is surjective.
+\end{proof}
 
 \chapter{Spectral Theory}
 
