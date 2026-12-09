@@ -599,16 +599,16 @@ Let \(X\) and \(Y\) be two normed spaces.
 
 \begin{definition}
   Let \(X\) and \(Y\) be normed spaces, put \[
-    B(X,Y) = \{
+    \linop(X,Y) = \{
       T\in \Hom(X,Y) : \|T\| < \infty
     \}.
-  \] under the \emph{operator norm} \(\|T\|_{B(X,Y)} = \sup_{x\in B_X}\|Tx\|\).
+  \] under the \emph{operator norm} \(\|T\|_{\linop(X,Y)} = \sup_{x\in B_X}\|Tx\|\).
 \end{definition}
 \begin{proposition}
-  If \(Y\) is a Banach space, then \(B(X,Y)\) is a Banach space.
+  If \(Y\) is a Banach space, then \(\linop(X,Y)\) is a Banach space.
 \end{proposition}
 \begin{proof}
-  Let \((T_n)_{n=1}^\infty\) be Cauchy in \(B(X,Y)\), then for each \(x\in X\), \((T_nx)_{n=1}^\infty\) is Cauchy in \(Y\), hence \(\lim_{n\to\infty}T_nx\in Y\). Define \(Tx = \lim_{n\to\infty}T_nx\), clearly, \(T\in\Hom(X,Y)\).
+  Let \((T_n)_{n=1}^\infty\) be Cauchy in \(\linop(X,Y)\), then for each \(x\in X\), \((T_nx)_{n=1}^\infty\) is Cauchy in \(Y\), hence \(\lim_{n\to\infty}T_nx\in Y\). Define \(Tx = \lim_{n\to\infty}T_nx\), clearly, \(T\in\Hom(X,Y)\).
 
   Let \(\eps > 0\), there exists \(H\in\N\) such that \[
     \|(T_n - T_m)x\| \leq \|T_n - T_m\| < \eps
@@ -618,8 +618,8 @@ Let \(X\) and \(Y\) be two normed spaces.
     \|T_n - T\| = \sup_{x\in B_X} \|(T_n - T)x\| \leq \eps
     \quad\text{for all } n\geq H,
   \] so \(T_n\to T\) under \(\|\cdot\|\).
-  Also, as \(T_H - T\in B(X,Y)\), we have \[
-    T = T_H - (T_H - T)\in B(X,Y). \qedhere
+  Also, as \(T_H - T\in \linop(X,Y)\), we have \[
+    T = T_H - (T_H - T)\in \linop(X,Y). \qedhere
   \]
 \end{proof}
 
@@ -627,7 +627,7 @@ Let \(X\) and \(Y\) be two normed spaces.
 
 \begin{definition}
   Let \(X\) be a normed space, the \emph{dual space} of \(X\) is defined by \[
-    X^* = B(X,\K),
+    X^* = \linop(X,\K),
   \] which is a Banach space under \(\|\cdot\|_{X^*}\).
 \end{definition}
 
@@ -738,7 +738,7 @@ Then \(T\) is linear with \(\|T\rho\|\leq V(\rho)\) because \begin{align*}
     |(T\rho)(f)|
     \leq \limsup_{\|P\|\to 0} \sum_{k=1}^n \|f(t_k)\|_\infty|\rho(x_k) - \rho(x_{k-1})| \leq V(\rho)\|f\|_\infty.
   \end{align*}
-\begin{theorem}[Riesz Representation]
+\begin{theorem}
   For each \(\Lda\in C([a,b])^*\), there exists \(\rho\in BV([a,b])\) such that \[
     \Lda f = \int_a^b f(x)\,d\rho(x) \quad\forall f\in C([a,b]).
   \]
@@ -843,7 +843,7 @@ We use right continuity as a remedy, let \[
   Since \(f\in\mathfrak{X}\), \(\mathfrak{X}\) is nonempty. For any chain \((f_i)_{i\in I}\) in \(\mathfrak{X}\), put \[
       \wt{Y} = \bigcup_{i\in I} Y_i, \quad \wt{f}(x) = f_i(x) \text{ if } x\in Y_i.
   \]
-  By the Zorn's lemma, there exists a maximal element \(\wt{f}:\wt{Y}\to\R\) in \(\mathfrak{X}\).
+  By Zorn's Lemma, there exists a maximal element \(\wt{f}:\wt{Y}\to\R\) in \(\mathfrak{X}\).
   \begin{roof}
      We claim that \(\wt{Y} = X\). Otherwise, there exists \(v\in X\setminus\wt{Y}\), we show that \(\wt{f}\) can then be further extended, contradicting the maximality of \(\wt{f}\).
      Put \[
@@ -1057,9 +1057,9 @@ The converse of Proposition~\ref{prop:sep_from_dual} is not true in general.
 % \end{proof}
 
 
-\section{Adjoint Operator}
+\section{Dual Operator}
 \begin{definition}
-    Let \(X\) and \(Y\) be normed spaces. For a bounded linear operator \(T:X\longrightarrow Y\), define its \emph{adjoin operator} \(T^*:Y^*\longrightarrow X^*\) by \[
+    Let \(X\) and \(Y\) be normed spaces. For a bounded linear operator \(T:X\longrightarrow Y\), define its \emph{dual operator} \(T^*:Y^*\longrightarrow X^*\) by \[
         T^*(y^*) = y^*\circ T.
     \]
 \end{definition}
@@ -1162,9 +1162,9 @@ In fact, the adjoints of \(\iota^*\) and \(\pi\) are isometric embeddings.
 \section{Reflexivity}
 
 We can embed \(X\) in \(X^{**}\) naturally. For each \(x\in X\), define \(\wh x\in X^{**}\) by \[
-  \wh{x}(f) := f(x) \quad\forall f\in X^*.
+  \wh{x}(f) := f(x) \qquad\forall f\in X^*.
 \]
-This defines a linear map \(Q_X:X\to X^{**}\) by \(x\mapsto \wh{x}\), called the \emph{natural map}.
+This defines a linear map \(Q_X:X\longrightarrow X^{**}\) by \(x\longmapsto \wh{x}\), called the \emph{natural map}.
 
 \begin{proposition}
   \(Q_X\) is an isometric embedding.
@@ -1180,7 +1180,7 @@ This defines a linear map \(Q_X:X\to X^{**}\) by \(x\mapsto \wh{x}\), called the
       Let \(x\in X\), by Hahn-Banach separation~\ref{cor:HB_identification}, there exists \(x^*\in X^*\) such that \[
         \|x^*\|_{X^*} = 1,\qquad x^*(x) = \|x\|_X.
       \] Then \[
-        \|x\|_X = |x^*(x)| = |\wh{x}(x^*)| \leq \|x^*\|\|\wh{x}\| = \|\wh{x}\|,
+        \|x\|_X = |x^*(x)| = |\wh{x}(x^*)| \leq \|x^*\|\|\wh{x}\| = \|\wh{x}\|.
       \] 
   \end{roof}
   
@@ -1192,33 +1192,31 @@ This defines a linear map \(Q_X:X\to X^{**}\) by \(x\mapsto \wh{x}\), called the
   \] is surjective, i.e.\ \(\im Q_X = X^{**}\).
 \end{definition}
 
-When \(X\) is finite-dimensional, we have \(\dim X = \dim X^* = \dim X^{**}\), then injectivity implies surjectivity, so \(X\) is reflexive. When \(X\) is infinite-dimensional, \(Q_X\) may not be surjective. The consequence of reflexivity is \(X\cong X^{**}\).
+When \(X\) is finite-dimensional, we have \(\dim X = \dim X^* = \dim X^{**}\), then injectivity implies surjectivity, so \(X\) is reflexive. When \(X\) is infinite-dimensional, \(Q_X\) may not be surjective.
 
 \begin{example}
   For \(1 < p < \infty\), \(\ell_p\) is reflexive.
 \end{example}
 \begin{proof}
-    It is incorrect to say that since \(\ell_p^{**} = \ell_q^* = \ell_p\) where \(\frac{1}{p} + \frac{1}{q} = 1\), then \(\ell_p\) is reflexive, because \(X\cong X^{**}\) does not imply that \(Q_X\) is surjective! The isomorphism does not have to be \(Q_X\). \linebreak
-
-    Consider the duality isomorphisms \begin{align*}
-        T_p:\ell_p&\longrightarrow\ell_q^* & T_q:\ell_q&\longrightarrow\ell_p^* \\
-        (T_p x)(a) &\longmapsto \sum_{i=1}^\infty x(i)\overline{a(i)}, &  (T_q a)(x) &\longmapsto \sum_{i=1}^\infty x(i)\overline{a(i)}.
-    \end{align*}
-    Let \(S_q\) be the dual map of \(T_q^{-1}:\ell_p^*\longrightarrow\ell_p\), i.e. \begin{align*}
-        S_q: \ell_q^* &\longrightarrow \ell_p^{**} \\
-        f &\longmapsto f\circ T_q^{-1}.
-    \end{align*}
-    We want to show \(Q_{\ell_p} = S_q\circ T_p\), which is then surjective.
-    \begin{roof}
-        For \(x\in\ell_p\), \(f\in\ell_p^*\), write \(f = T_q a\), then \begin{align*}
-            (S_q\circ T_p)(x)(f)
-            = (T_p x) (T_q^{-1}f) = (T_px)(a)
-            = \sum_{i=1}^\infty x(i)\overline{a(i)}
-            = f(x)
-            = Q_{\ell_p}(x)(f).
-        \end{align*}
-    \end{roof}
+  Consider the duality isomorphisms \begin{align*}
+    T_p:\ell_p&\longrightarrow\ell_q^* & T_q:\ell_q&\longrightarrow\ell_p^* \\
+    (T_p x)(a) &\longmapsto \sum_{i=1}^\infty x(i)\overline{a(i)}, &  (T_q a)(x) &\longmapsto \sum_{i=1}^\infty x(i)\overline{a(i)}.
+  \end{align*}
+  We want to show \(Q_{\ell_p} = (T_q^{-1})^*\circ T_p\), which is then surjective.
+  \begin{roof}
+    For \(x\in\ell_p\), \(f\in\ell_p^*\), write \(f = T_q a\), then \[
+      ((T_q^{-1})^*\circ T_p)(x)(f)
+      = (T_p x) (T_q^{-1}f) = (T_px)(a)
+      = \sum_{i=1}^\infty x(i)\overline{a(i)}
+      = f(x)
+      = Q_{\ell_p}(x)(f). \qedhere
+    \]
+  \end{roof}
 \end{proof}
+
+\begin{remark}
+  It is incorrect to say that since \(\ell_p^{**} = \ell_q^* = \ell_p\) where \(\frac{1}{p} + \frac{1}{q} = 1\), then \(\ell_p\) is reflexive, because \(X\cong X^{**}\) does not imply that \(Q_X\) is surjective! The isomorphism does not have to be \(Q_X\).
+\end{remark}
 
 \begin{example}
   \(c_0\) is not reflexive.
@@ -1226,7 +1224,7 @@ When \(X\) is finite-dimensional, we have \(\dim X = \dim X^* = \dim X^{**}\), t
 \begin{proof}
     We compute \[
         c_0^{**} = \ell_1^* = \ell_\infty,
-  \] but since \(x = (1)_{i=1}^\infty\in \ell_\infty\setminus c_0\), we see \(c_0\subsetneq \ell_\infty\), so \(Q_{c_0}: c_0\to c_0^{**}\) cannot be surjective.
+  \] but since \(x = (1)_{i=1}^\infty\in \ell_\infty\setminus c_0\), we see \(c_0\subsetneq \ell_\infty\), so \(Q_{c_0}: c_0\longrightarrow c_0^{**}\) cannot be surjective.
 \end{proof}
 
 \begin{example}
@@ -1353,7 +1351,7 @@ The following is the \emph{three-space property} of reflexivity.
 \section{Baire Category Theorem}
 
 The following is an analog of the nested interval theorem in \(\R\) for complete metric spaces.
-\begin{theorem}[Baire Category Theorem]
+\begin{theorem}[Baire Category Theorem]\label{thm:BCT}
   Let \(X\) be a complete metric space. If \((A_n)_{n=1}^\infty\) is a sequence of subsets of \(X\) such that \(X = \bigcup_{n=1}^\infty A_n\), then there exists some \(A_N\) such that \(\Int(\overline{A_N}) \neq \emptyset\).
 \end{theorem}
 \begin{proof}
@@ -1465,7 +1463,7 @@ The following is an analog of the nested interval theorem in \(\R\) for complete
     Since \(T\) is surjective, we have \[
         Y = T(X) = T\Big(\bigcup_{n=1}^\infty B_n(0)\Big) = \bigcup_{n=1}^\infty T(B_n(0)) = \bigcup_{n=1}^\infty \overline{T(B_n(0))}.
     \]
-    Since \(Y\) is complete, by Baire category theorem, there exists \(N\geq 1\) such that \(\Int\overline{T(B_N(0))} \neq \emptyset\).
+    Since \(Y\) is complete, by Baire Category Theorem~\ref{thm:BCT}, there exists \(N\geq 1\) such that \(\Int\overline{T(B_N(0))} \neq \emptyset\).
     Then there exists \(z\in Y\) and \(r > 0\) such that \[
        B_r(z) \subset \overline{T(B_N(0))}.
     \]
@@ -1510,17 +1508,22 @@ The following is an analog of the nested interval theorem in \(\R\) for complete
 \end{proof}
 
 \begin{corollary}
-  Let \(\|\cdot\|\), \(\|\cdot\|'\) be two norms on a vector space \(X\) such that \((X,\|\cdot\|)\) and \((X,\|\cdot\|')\) are Banach spaces. If there exists \(c > 0\) such that \[
-    \|x\|' \leq c\|x\| \quad\forall x\in X,
-  \] then there exists \(c' > 0\) such that \[
-    c'\|x\|' \leq \|x\| \quad\forall x\in X.
+  Let \(X\) be Banach spaces under both \(\|\cdot\|\) and \(\|\cdot\|'\). If \[
+    \exists c > 0,\qquad \|x\|' \leq c\|x\| \qquad\forall x\in X,
+  \] then \[
+    \exists c' > 0,\qquad c'\|x\|' \leq \|x\| \qquad\forall x\in X.
   \] Hence, \(\|\cdot\|\sim\|\cdot\|'\).
 \end{corollary}
 \begin{proof}
-    Let \(I:(X,\|\cdot\|)\longrightarrow(X,\|\cdot\|')\) be defined by \(I(x) = x\), then \(\|I\|\leq c\), hence continuous. Since \(I\) is surjective, by the Open Mapping Theorem~\ref{thm:open_mapping}, \(I\) is an open map, i.e.\ \(I^{-1}\) is continuous, hence bounded, so there exists \(c' > 0\) such that \[
-        \|x\| = \|I^{-1}(x)\| \leq c'\|x\|'. \qedhere 
+  By assumption, the linear operator \[
+    \iota:(X,\|\cdot\|)\longrightarrow(X,\|\cdot\|'), \quad x\longmapsto x.
+  \]
+  is bounded. Also, \(\iota\) is surjective, by the Open Mapping Theorem~\ref{thm:open_mapping}, \(\iota\) is an open map, \linebreak i.e.\ \(\iota^{-1}\) is continuous, hence bounded, i.e.\ there exists \(c' > 0\) such that \[
+        \|x\| = \|\iota^{-1}(x)\| \leq c'\|x\|'. \qedhere 
     \]
 \end{proof}
+
+\clearpage
 
 \section{Closed Graph Theorem}
 
@@ -1542,7 +1545,7 @@ Then we can use the closedness of the graph to discuss the continuity of the fun
 
 \begin{example}
   Let \[
-    X = Y = \Big\{f\in C^\infty((0,1)) : f^{(n)}\in C_b((0,1))\ \forall n\geq 0\Big\}
+    X = Y = \Big\{f\in C^\infty(0,1) : f^{(n)}\in C_b((0,1))\ \forall n\geq 0\Big\}
   \] be normed by the supnorm \(\|f\|_\infty = \sup_{x\in(0,1)}|f(x)|\).
   Consider the \emph{differential operator} \[
     D:X\longrightarrow Y, \quad f\longmapsto f'.
@@ -1551,11 +1554,13 @@ Then we can use the closedness of the graph to discuss the continuity of the fun
     \graph(D) = \Big\{(f,f') : f\in X\Big\}
   \) is closed but unbounded.
   \begin{roof}
-    If \(f_n\xlongrightarrow{\|\cdot\|_\infty} f\) and \(f_n'\xlongrightarrow{\|\cdot\|_\infty} g\) in \(C_b((0,1))\). Fix \(0 < \xi < 1\), then by the fundamental theorem of calculus, \[
+    Suppose \(f_n\xlongrightarrow{\|\cdot\|_\infty} f\) and \(f_n'\xlongrightarrow{\|\cdot\|_\infty} g\) in \(C_b((0,1))\). Fix \(0 < \xi < 1\), then by the Fundamental Theorem of Calculus, we have \[
       f_n(x) - f_n(x) = \int_\xi^x f_n'(t) - f'(t)\,dt \xlongrightarrow{n\to\infty} \int_\xi^x g(t) - f'(t)\,dt.
-    \] Since \(\xi\) is arbitrary, we have \(f' = g\) and \((f,g)\in\graph(D)\). On the other hand, note that \[
-      \|Dx^n\| = \|nx^{n-1}\|_\infty = n \longrightarrow \infty,
-    \] so \(D\) is unbounded.
+    \] Since \(\xi\) is arbitrary, we have \(f' = g\) and \((f,g)\in\graph(D)\).
+    
+    On the other hand, \(D\) is unbounded because \[
+      \|Dx^n\| = \|nx^{n-1}\|_\infty = n \xrightarrow{n\to\infty} \infty.
+    \]
   \end{roof}
 \end{example}
 
@@ -1564,16 +1569,16 @@ Then we can use the closedness of the graph to discuss the continuity of the fun
 \end{theorem}
 \begin{proof}
   \((\Rightarrow)\) is clear.
-  For \((\Leftarrow)\), suppose \(T\) is closed. Define \(\|\cdot\|_0:X\longrightarrow [0,\infty)\) by \[
-    \|x\|_0 = \|x\|_X + \|Tx\|_Y.
+  For \((\Leftarrow)\), suppose \(T\) is closed. Define a norm \(\|\cdot\|_0:X\longrightarrow [0,\infty)\) by \[
+    \|x\|_0 = \|x\|_X + \|Tx\|_Y
   \]
-  Clearly, \(\|x\|_0\) is a norm on \(X\). Note that \begin{align}
-    \|x\|_X \leq \|x\|_0, \quad\forall x\in X\\ %\label{eqn:closed_graph_1}
-    \|Tx\|_Y \leq \|x\|_0 \quad\forall x\in X. \label{eqn:closed_graph_2}
+  so that we have \begin{align}
+    \|x\|_X &\leq \|x\|_0, \quad\forall x\in X \label{eqn:closed_graph_1}\\
+    \|Tx\|_Y &\leq \|x\|_0, \quad\forall x\in X. \label{eqn:closed_graph_2}
   \end{align}
-  Now \refeq{eqn:closed_graph_2} implies that \(T:(X,\|\cdot\|_0)\longrightarrow (Y,\|\cdot\|_Y)\) is bounded, hence if we show \(\|\cdot\|_0\sim\|\cdot\|_X\) then \(T:(X,\|\cdot\|_X)\longrightarrow (Y,\|\cdot\|_Y)\) is bounded.
+  Note that \eqref{eqn:closed_graph_2} implies \(T:(X,\|\cdot\|_0)\longrightarrow (Y,\|\cdot\|_Y)\) is bounded, hence if we show \(\|\cdot\|_0\sim\|\cdot\|_X\) then \(T:(X,\|\cdot\|_X)\longrightarrow (Y,\|\cdot\|_Y)\) is bounded.
 
-  Now we apply Corollary~\ref{cor:open_mapping_norms} to \refeq{eqn:closed_graph_1}, there exists \(c > 0\) such that \[
+  Now we apply Corollary~\ref{cor:open_mapping_norms} to \eqref{eqn:closed_graph_1}, there exists \(c > 0\) such that \[
     \|x\|_0 \leq c\|x\|_X \quad\forall x\in X,
   \] which shows \(\|\cdot\|_0\sim\|\cdot\|_X\) as desired.
 
@@ -1592,18 +1597,18 @@ Then we can use the closedness of the graph to discuss the continuity of the fun
   \] we have \(x_n \xlongrightarrow{\|\cdot\|_0} x\).
 \end{proof}
 
-This technique is very useful, we will see a similar technique later.
+Constructing a norm related to \(T\) is very useful, we will see a similar technique immediately.
 
 \section{Uniform Boundedness Theorem}
 \begin{theorem}[Uniform Boundedness]
-    Let \(X\) be a Banach space and \(Y\) a normed space. For a family \(\{T_i\}_{i\in I}\) of bounded linear operators \(T_i:X\longrightarrow Y\), \begin{center}
-        if \(\sup_{i\in I}\|T_i(x)\|_Y < \infty\) for all \(x\in X\), then \(\sup_{i\in I}\|T_i\| < \infty\).
-    \end{center}
+    Let \(X\) be a Banach space and \(Y\) a normed space. For a family \(\{T_i\}_{i\in I}\) of bounded linear operators \(T_i:X\longrightarrow Y\), \[
+      \sup_{i\in I} \|T_ix\|_Y < \infty \quad\forall x\in X \implies \sup_{i\in I} \|T_i\| < \infty.
+    \]
 \end{theorem}
 \begin{proof}
-    Define \(\|\cdot\|_0:X\longrightarrow[0,\infty)\) by \[
+    Define a norm \(\|\cdot\|_0:X\longrightarrow[0,\infty)\) by \[
         \|x\|_0 := \|x\|_X + \sup_{i\in I}\|T_i(x)\|_Y.
-    \] Clearly, \(\|x\|_0\) is a norm on \(X\).
+    \]
     \begin{roof}
         Let \((x_n)_{n=1}^\infty\) is \(\|\cdot\|_0\)-Cauchy, then \((x_n)\) is \(\|\cdot\|_X\)-Cauchy, hence \((T_ix_n)\) is \(\|\cdot\|_Y\)-Cauchy. Fix \(i\in I\), let \(\eps > 0\), there exists \(H\geq 1\) such that \[
             \|T_i(x_n - x_m)\| = \|T_ix_n - T_ix_m\| < \eps \quad\forall m,n\geq H.
@@ -1618,7 +1623,7 @@ This technique is very useful, we will see a similar technique later.
             \limsup_{n\to\infty} \|x_n - x\|_0 \leq \limsup_{n\to\infty}\|x_n - x\|_X + \limsup_{n\to\infty}\,\sup_{i\in I}\|T_i(x_n - x)\|_Y \leq \eps,
         \] hence \(\limsup_{n\to\infty}\|x_n - x\|_0 = 0\).
     \end{roof}
-    Let \(i_0\in I\), since \(\|\cdot\|_X\leq \|\cdot\|_0\) and \((X,\|\cdot\|_0)\) is complete, by the Open Mapping Theorem, we have \(\|\cdot\|_0\sim\|\cdot\|_X\), thus there is \(c > 0\) such that \[
+    Let \(i_0\in I\), since \(\|\cdot\|_X\leq \|\cdot\|_0\) and \((X,\|\cdot\|_0)\) is complete, by the Open Mapping Theorem~\ref{thm:open_mapping}, we have \(\|\cdot\|_0\sim\|\cdot\|_X\), thus there is \(c > 0\) such that \[
         \|T_{i_0}x\| \leq \sup_{i\in I}\|T_ix\| \leq \|x\|_0 \leq c\|x\|X\quad\forall x\in X, 
     \] therefore \(\|T_i\|\leq c < \infty\) as desired.
 \end{proof}
@@ -2605,33 +2610,284 @@ The Hahn-Banach extension~\ref{cor:HB_extension} guarantees such existence, howe
   Since \(J_H\) and \(J_{H^*}\) are isometric isomorphisms, we see \(Q_H\) is surjective.
 \end{proof}
 
+\section{Adjoint Operators}
+
+Denote by \(\linop(X,Y)\) the space of bounded linear operators \(X\longrightarrow Y\), between two Hilbert spaces \(X\) and \(Y\). In particular, \(\linop(X) := \linop(X,X)\).
+
+If we want to investigate \(T\in\linop(X,Y)\), so we consider \(Z = X\oplus Y\) with \[
+  \<x\oplus y, x'\oplus y'\>_Z := \<x,x'\>_X + \<y,y'\>_Y \qquad\forall x,x'\in X,\ y,y'\in Y,
+\] so \(Z\) is also a Hilbert space. Here \(T\) is a \emph{rectangular matrix}, we extend it to \[
+  \wt{T} = \begin{pmatrix}
+    0 & 0 \\
+    T & 0
+  \end{pmatrix} \in \linop(Z),
+\] which is now a \emph{square matrix}. Under the canonical inclusions \[
+  X\longhookrightarrow Z, \quad x\longmapsto \begin{pmatrix}
+    x \\
+    0
+  \end{pmatrix}
+  \quad\text{and}\quad
+  Y\longhookrightarrow Z, \quad y\longmapsto \begin{pmatrix}
+    0 \\
+    y
+  \end{pmatrix},
+\] we have  \[
+  \begin{pmatrix}
+    0 & 0 \\
+    T & 0
+  \end{pmatrix}
+  \begin{pmatrix}
+    x \\
+    0
+  \end{pmatrix}
+  = \begin{pmatrix}
+    0 \\
+    Tx
+  \end{pmatrix}
+  \quad\text{and}\quad
+  \begin{pmatrix}
+    0 & 0 \\
+    T & 0
+  \end{pmatrix}
+  \begin{pmatrix}
+    0 \\
+    y
+  \end{pmatrix}
+  = \begin{pmatrix}
+    0 \\
+    0
+  \end{pmatrix},
+\] where \(\wt{T}x\) acts normally and we avoided the undefined \(Ty\). Thus, from now on, we assume \(X = Y\).
+
+Further observe that \(T\) is uniquely determined by the \emph{matrix coefficients}, \(\<Tx,y\>\), i.e.\ \[
+  T = S \iff \<Tx,y\> = \<Sx,y\> \qquad\forall x,y\in H.
+\]
+
+\pagebreak
+
+\begin{lemma}\label{lem:adj_norm}
+  Let \(T\in\linop(H)\), then \[
+    \|T\| = \sup_{\|x\| = \|y\| = 1} |\<Tx,y\>|.
+  \]
+\end{lemma}
+\begin{proof}
+  Let \(\|x\| = \|y\| = 1\), then \[
+    |\<Tx,y\>| \leq \|T\|\|x\|\|y\| = \|T\|.
+  \] Conversely, assume \(Tx\neq 0\), put \(y = \frac{Tx}{\|Tx\|}\), we have \[
+    \|Tx\| = |\<Tx,\frac{Tx}{\|Tx\|}\>| \leq \sup_{\|x\| = \|y\| = 1} |\<Tx,y\>|. \qedhere
+  \]
+\end{proof}
+
+\begin{lemma}
+  Let \(T\in\linop(H)\), then there exists a unique \(T^*\in\linop(H)\) such that \begin{equation}\label{eq:adjoint}
+    \<Tx,y\> = \<x,T^*y\> \qquad\forall x,y\in H.
+  \end{equation}
+  We call \(T^*\) the \emph{adjoint} of \(T\).
+\end{lemma}
+\begin{proof}
+  For the uniqueness, suppose \(S_1,S_2\in\linop(H)\) both satisfy \eqref{eq:adjoint}, then we have \[
+    \<x,S_1y\> = \<Tx,y\> = \<x,S_2y\> \qquad\forall x,y\in H,
+  \] hence \(S_1y = S_2y\) for all \(y\in H\), giving \(S_1 = S_2\).
+  For the existence, fix \(y\in H\), define \[
+    f_y(x) := \<Tx,y\> \qquad\forall x\in H.
+  \]
+  Apply the Riesz representation theorem~\ref{thm:riesz_representation}, too \(f_y\in H^*\) to get a unique \(y^*\in H\) such that \[
+    f_y(x) = \<Tx,y\> = \<x,y^*\> \qquad\forall x\in H,
+  \] then put \(T^*y = y^*\), which satisfies \eqref{eq:adjoint}. Since \[
+    \|T^*y\| = \|y^*\| = \|f_y\| = \sup_{\|x\| = 1} |\<Tx,y\>| \leq \|T\|\|y\|,
+  \]  so \(\|T^*\|\leq \|T\| < \infty\).
+\end{proof}
+
+\begin{remark}
+  For the dual map of \(T\) before, we now denote by \[
+    T^t:H^*\longrightarrow H^*, \quad T^tf = f\circ T \qquad\forall f\in H^*,
+  \]
+  it corresponds to the \emph{tranpose}, but in complex Hilbert space, what we usually need is the \emph{conjugate transpose}, i.e.\ the adjoint \(T^*\). In fact, we have \[
+    T^t = J\circ T^*\circ J^{-1},
+  \] where \(J\) is the canonical isomorphism from \(H\) to \(H^*\).
+\end{remark}
+
+\begin{example}
+  Consider \(H = \ell_2\) and the \emph{right shift operator} \[
+    T:\ell_2\longrightarrow\ell_2, \quad T(x_1,x_2,\ldots) = (0,x_1,x_2,\ldots).
+  \]
+  Clearly, \(T\) is a bounded isometry. We compute \(T^*\). \begin{roof}
+    Let \(x,y\in H\), we have \begin{align*}
+      \<x,T^*y\> = \<Tx,y\> &= \<(0,x_1,x_2,\ldots),(y_1,y_2,y_3,\ldots)\> \\ 
+      &= \<(x_1,x_2,\ldots),(y_2,y_3,\ldots)\>,
+    \end{align*} so \(T^*(y_1,y_2,y_3,\ldots) = (y_2,y_3,\ldots)\). But since \(T^*\) is not injective, it is not an isometry.
+  \end{roof}
+\end{example}
+
+\begin{example}
+  For each \(x\in\ell^\infty\), we define the \emph{multiplication operator} \[
+    M_x:\ell_2\longrightarrow\ell_2, \quad M_x(y)(i) = x(i)y(i) \qquad\forall y\in\ell_2.
+  \]
+  Then \(\|M_x\|_{\linop{\ell_2}} = \|x\|_\infty\) and \(M_x^* = M_{\overline{x}}\).
+\end{example}
+
+\begin{lemma}
+  Let \(T, S\in\linop(H)\), then \begin{enumerate}
+    \item \(T^{**} = T\),
+    \item \(\|T^*\| = \|T\|\),
+    \item \emph{conjugate linearity} \((\a T + \b S)^* = \overline{\a}T^* + \overline{\b}S^*\),
+    \item \emph{functoriality} \((TS)^* = S^* T^*\)
+    \item \emph{\(C^*\)-condition} \(\|T^*T\| = \|T\|^2\)
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \begin{enumerate}
+    \item Clear from the definition.
+    \item We have \(\|T^*\|\leq \|T\|\) previously, now replace \(T\) by \(T^*\) to get \(\|T\| = \|T^{**}\|\leq \|T^*\|\).
+    \item Clear.
+    \item Clear.
+    \item Clearly \(\|T^*T\| \leq \|T^*\|\|T\| = \|T\|^2\). Let \(\|x\| = 1\), we have \[
+      \|Tx\|^2 = \<Tx,Tx\> = \<T^*Tx,x\> \leq \|T^*T\|\|x\|\|x\| = \|T^* T\|,
+    \] so \(\|T\|^2 \leq \|T^*T\|\).
+  \end{enumerate}
+\end{proof}
+
+\begin{proposition}
+  Let \(M,N\) be closed subspaces of a Hilbert space \(H\) such that \(M\oplus N = H\), then \(N = M^\perp\) if and only if \(P_M^* = P_M\), where \(P_M\) is the projection onto \(M\).
+\end{proposition}
+\begin{proof}
+  \begin{roof}
+    Suppose \(N = M^\perp\), let \(x\in H\), write \[
+      x = m \oplus n, \quad m\in M,\ n\in N,
+    \] note that \(\<m,n\> = 0\), so \[
+      \<Px,x\>
+      = \<m,m\oplus n\>
+      = \<m,m\>
+      = \<m\oplus n,m\>
+      = \<x,Px\>,
+    \] which means \(P_M^* = P_M\).
+  \end{roof}
+  \begin{roof}
+    Suppose \(P_M^* = P_M\), let \(m\in M\), \(n\in N\), we have \[
+      \<m,n\> = \<P_M(m),n\> = \<m,P_M^*(n)\> = \<m,P_M(n)\> = \<m,0\> = 0,
+    \] hence \(m\perp n\).
+  \end{roof}
+\end{proof}
+
+The following technique is very interesting, it exploits functoriality to obtain commutativity.
+\begin{proposition}
+  Let \(M,N\) be closed subspaces of a Hilbert space \(H\) then \begin{enumerate}
+    \item \(M\subset N \iff P_M P_N = P_M = P_N P_M\),
+    \item \(M\perp N \iff P_M P_N = 0 = P_N P_M\).
+  \end{enumerate}
+\end{proposition}
+\begin{proof}
+  For \((i)\), clearly \(M\subset N \iff P_N P_M = P_M\). By functorality, we have \[
+    P_M P_N = P_M^* P_N^* = (P_N P_M)^* = P_M^* = P_M.
+  \]
+  For \((ii)\), apply \((i)\) to \(M\) and \(N^\perp\), we have \begin{align*}
+    M\perp N \iff M\subset N^\perp &\iff P_M P_{N^\perp} = P_M = P_{N^\perp} P_M \\
+    &\iff P_M(I - P_N) = P_M = (I - P_N)P_M \\
+    &\iff P_M - P_M P_N = P_M = P_M - P_N P_M \\
+    &\iff P_M P_N = 0 = P_N P_M.\hfill\qedhere
+  \end{align*}
+\end{proof}
+
+\begin{definition}
+  Let \(T\in\linop(H)\), we say \(T\) is \emph{self-adjoint} if \(T^* = T\).
+\end{definition}
+
+Self-adjoint operators behave similar to real numbers. In fact, given \(T\in\linop(H)\), we can decompose \(T\) into \[
+  T = \frac{T + T^*}{2} + i\frac{T - T^*}{2i} =: \Re T + i\Im T,
+\] where \(\Re T\) and \(\Im T\) are self-adjoint. Furthermore, the space of self-adjoint operators \[
+  \linop(H)_{sa} := \{T\in\linop(H) : T^* = T\}
+\] is a real Banach space with the inherited norm from \(\linop(H)\).
+
+\begin{lemma}\label{lem:sa_on_diag}
+  Let \(T,S\in\linop(H)\) be self-adjoint, then \[
+    T = S \iff \<Tx,x\> = \<Sx,x\> \quad\forall x\in H.
+  \]
+\end{lemma}
+\begin{proof}
+  It suffices to show \(\<Tx,x\> \equiv 0\) forces \(T = 0\).
+  By real polarization, we have \begin{align*}
+    \<T(x+y),x+y\> - \<T(x-y),x-y\> = 2\<Tx,y\> + 2\<Ty,x\> = 4\Re\<Tx,y\>,
+  \end{align*} put \(y = Tx\), we have \(0 - 0 = 4\Re\<Tx,Tx\> = 4\|Tx\|^2\), which forces \(T = 0\).
+\end{proof}
+
+\begin{lemma}
+  Let \(T\in\linop(H)\), then \(T\) is self-adjoint if and only if \(\<Tx,x\>\in\R\) for all \(x\in X\).
+\end{lemma}
+\begin{proof}
+  By Lemma~\ref{lem:sa_on_diag}, we have \begin{align*}
+    T = T^*
+    \iff \<Tx,x\> \equiv \<T^*x,x\>
+    \iff \<Tx,x\> \equiv \<x,Tx\> = \overline{\<Tx,x\>}
+    \iff \<Tx,x\> \in \R.
+  \end{align*}
+\end{proof}
+
+Then we have the following improvement of Lemma~\ref{lem:adj_norm} for self-adjoint operators.
+\begin{lemma}\label{lem:sa_norm}
+  Let \(T\in\linop(H)\) be self-adjoint, then \[
+    \|T\| = \sup_{\|x\| = 1} |\<Tx,x\>|.
+  \]
+\end{lemma}
+\begin{proof}
+  Write \(M = \sup_{\|x\| = 1} |\<Tx,x\>|\), clearly \(M \leq \|T\|\). Let \(\|x\| = 1\), by real polarization, \begin{align*}
+    4\Re\<Tx,y\> &= \<T(x+y),x+y\> - \<T(x-y),x-y\> \\
+    &\leq |\<T(x+y),x+y\>| + |\<T(x-y),x-y\>| \\
+    &\leq M(\|x+y\|^2 + \|x-y\|^2) = 2M(\|x\|^2 + \|y\|^2),
+  \end{align*} 
+  Assume \(Tx\neq 0\), put \(y = \frac{Tx}{\|Tx\|}\), so that \(\|y\| = 1\) and \[
+    4\|Tx\| = 4\Re\<Tx,y\> \leq 2M(\|x\|^2 + \|y\|^2) = 4M,
+  \] so \(\|Tx\| \leq M\). Hence \(\|T\| = \sup_{\|x\| = 1} \|Tx\| \leq M\).
+\end{proof}
+
+\pagebreak
+
+\begin{proposition}
+  Let \(T\in\linop(H)\), then we have \[
+    \ker T = (\im T^*)^\perp,
+    \qquad (\ker T)^\perp = \overline{\im T^*},
+    \qquad \boxed{\ker T^* = (\im T)^\perp,}
+    \qquad (\ker T^*)^\perp = \overline{\im T}.
+  \]
+\end{proposition}
+\begin{proof}
+  We first show \(\ker T^* = (\im T)^\perp\). Let \(y\in H\), then \begin{align*}
+    y\in (\im T)^\perp
+    &\iff \<Tx,y\> = 0 \quad\forall x\in H \\
+    &\iff \<x,T^*y\> = 0 \quad\forall x\in H \\
+    &\iff T^*y = 0 \iff y\in \ker T^*. 
+  \end{align*}
+Now replace \(T\) by \(T^*\) to get \(\ker T = \ker T^{**} = (\im T^*)^\perp\). Recall that \((M^\perp)^\perp = \overline{M}\), then \[
+  (\ker T^*)^\perp = (\im T)^{\perp\perp} = \overline{\im T}, \qquad (\ker T)^\perp = (\im T^*)^{\perp\perp} = \overline{\im T^*}. \qedhere
+\]
+\end{proof}
+
 \chapter{Spectral Theory}
 
-Given a square matrix \(A\in M_n(\C)\), it is messy to compute \(A^k\), but if \[
+Let \(A\in M_n(\C)\) be a square matrix, it is clumsy to compute \(A^k\), but in case of diagonal matrix,  \[
     A = \begin{pmatrix}
         \lda & 0 \\
         0 & \lda
-    \end{pmatrix},
-\] then we easily have \[
+    \end{pmatrix}
+    \implies
     A^k = \begin{pmatrix}
         \lda^k & 0 \\
         0 & \lda^k
     \end{pmatrix}.
 \]
-Given a continuous function \(f\) on \([0,1]\), how can we compute \(f(A)\)? Von Neumann proposed that we could use Weierstrass approximation to get polynomials \(p_n\to f\), and evaluate \(\lim_{n\to\infty} p_n(A)\) instead. So the problem reduces to the diagonalization of linear operators.
+Given a continuous function \(f\in C[0,1]\), how can we compute \(f(A)\)? Von Neumann proposed that we could use Weierstrass approximation to get polynomials \(p_n\to f\), and evaluate \(\lim_{n\to\infty} p_n(A)\) instead. So the problem reduces to the diagonalization of linear operators.
 \section{Spectra of Operators}
 
-Denote by \(\L(E) := B(E,E)\). When doing arithmetics on operators, we write \(\lda\) to mean \(\lda I_E\).
+Let \(E\) be a normed vector space over \(\C\). When doing arithmetics on operators, we write \(\lda = \lda I_E\).
 
 \begin{definition}
-Let \(E\) be a normed vector space over \(\C\). We say \(T\in \L(E)\) is \emph{invertible} in \(\L(E)\) if \[
-    \exists S\in\L(E),\quad ST = I_E = TS. 
+We say \(T\in \linop(E)\) is \emph{invertible} in \(\linop(E)\) if \[
+    \exists S\in\linop(E),\quad ST = I_E = TS. 
 \]
-Denote by \(\GL(E)\) the set of all intertible operators in \(\L(E)\).
+Denote by \(\GL(E)\) the set of all invertible operators in \(\linop(E)\).
 \end{definition}
 
 \begin{definition}
-    For \(T\in\L(E)\), we define the \emph{spectrum} of \(T\) by \[
+    For \(T\in\linop(E)\), we define the \emph{spectrum} of \(T\) by \[
         \sgm(T) = \{\lda\in\C : T - \lda\not\in\GL(E)\}.
     \]
     We define the \emph{point spectrum} of \(T\) by the set of \emph{eigenvalues}, i.e.\ \[
@@ -2640,14 +2896,16 @@ Denote by \(\GL(E)\) the set of all intertible operators in \(\L(E)\).
 \end{definition}
 
 \begin{remark}
-    Let \(T\in\L(E)\), then \(\lda\in\sgm(T)\) if and only if one of the following holds \begin{enumerate}
+    Let \(T\in\linop(E)\), then \(\lda\in\sgm(T)\) if and only if one of the following holds \begin{enumerate}
         \item \(T - \lda\) is not injective;
         \item \(T - \lda\) is not surjective;
-        \item \(T - \lda\) is bijective but \((T - \lda)^{-1}\not\in\L(E)\).
+        \item \((T - \lda)^{-1}\) is unbounded.
     \end{enumerate}
 \end{remark}
 Here \((i)\) is equivalent to \(\lda\in\sgm_p(T)\).
-Note that \((iii)\) does not occur if \(E\) is complete, due to the open mapping theorem. For \((i)\), we solve for a solution to \((T - \lda)x = 0\); for \((ii)\), we solve for no solution to \((T - \lda)x = y\) for \(y\in E\).
+Note that \((iii)\) cannot occur if \(E\) is complete, due to the Open Mapping Theorem~\ref{thm:open_mapping}. For \((i)\), we solve for a solution to \((T - \lda)x = 0\); for \((ii)\), we solve for no solution to \((T - \lda)x = y\) for \(y\in E\).
+
+When \(\dim E < \infty\), \((iii)\) cannot occur and \((i) \iff (ii)\), so we are left with \(\sgm(T) = \sgm_p(T)\).
 
 \newpage
 \begin{example}
@@ -2691,16 +2949,15 @@ Note that \((iii)\) does not occur if \(E\) is complete, due to the open mapping
     \end{roof}
 \end{example}
 
-Denote by \(\GL(E)\) the set of all invertible operators in \(\L(E)\).
 \begin{proposition}
-    Let \(E\) be a Banach space. Let \(T\in\L(E)\), then \begin{enumerate}
-        \item if \(\|T\| < 1\) then \((1 - T)^{-1}\) exists in \(\L(E)\), given by \[
+    Let \(E\) be a Banach space. Let \(T\in\linop(E)\), then \begin{enumerate}
+        \item if \(\|T\| < 1\) then \((1 - T)^{-1}\) exists in \(\linop(E)\), given by \[
             (1 - T)^{-1} = \sum_{k=0}^\infty T^k.
         \]
         \item if \(|\lda| > \|T\|\) then \(\lda\not\in\sgm(T)\)
         \item \(\sgm(T)\) is a compact subset of \(\C\).
-        \item \(GL(E)\) is an open subset of \(\L(E)\).
-        \item \(T\in GL(E)\)
+        \item \(\GL(E)\) is an open subset of \(\linop(E)\).
+        \item \(T\in \GL(E) \mapsto T^{-1}\in \GL(E)\) is continuous.
     \end{enumerate}
 \end{proposition}
 \begin{proof}
@@ -2719,7 +2976,7 @@ Denote by \(\GL(E)\) the set of all invertible operators in \(\L(E)\).
             \lda - T = (T - \mu)\underbrace{[(\lda - \mu)(T - \mu)^{-1} - 1]}_{\text{invertible by } (i)}.
         \]
         Then \((\lda - T)^{-1}\) exists.
-        \item Fix \(T\in GL(E)\), let \(S\in\L(E)\), note that \[
+        \item Fix \(T\in GL(E)\), let \(S\in\linop(E)\), note that \[
             S = T - (T - S) = T(1 - T^{-1}(T - S)).
         \]
         Take \(0 < r < \frac{1}{\|T^{-1}\|}\), by \((i)\), we have \(\|1 - T^{-1}(T - S)\| < 1\). 
@@ -2728,141 +2985,95 @@ Denote by \(\GL(E)\) the set of all invertible operators in \(\L(E)\).
 \end{proof}
 
 Let \(H\) be a Hilbert space, now we consider self-adjoint operators \(T\).
-\begin{lemma}
+\begin{lemma}\label{lem:sa_GL}
 Let \(T\in\L(H)\) be self-adjoint, then \(T\in\GL(H)\) if and only if \[
-    \exists c > 0,\qquad \|Tx\|\geq c\|x\|\qquad\forall x\in H.
+    \exists c > 0,\qquad c\|x\|\leq \|Tx\| \qquad\forall x\in H.
 \]
 \end{lemma}
 \begin{proof}
-    \((\Rightarrow)\) is obvious.
+    \((\Rightarrow)\) Put \(c = \dfrac{1}{\|T^{-1}\|}\).
     For \((\Leftarrow)\), the assumption forces \(\ker T = 0\). By the open mapping theorem, we now only need to show \(T\) is surjective.
 
     Since \(T^* = T\), we have \[
-        0 = \ker T = \overline{\im T^*}^\perp = \overline{\im T}^\perp,
-    \] so \(\im T\) is dense in \(H\).
+        0 = \ker T = (\im T^*)^\perp = (\im T)^\perp,
+    \] so \(\overline{\im T} = (\im T)^{\perp\perp} = H\).
     Let \(y\in H\), there exists a sequence \((x_n)_n\) such that \(Tx_n\to y\), then \[
         \|x_m - x_n\| \leq c^{-1}\|Tx_m - Tx_n\| \xrightarrow{m,n\to\infty} 0,
     \] hence \((x_n)_n\) is Cauchy, hence \(x_n\to x\) for some \(x\in H\), here we have \(Tx = \lim_n Tx_n = y\).
 \end{proof}
 
-The following question is very natural to ask. Let \(T\in\L(H)\) be invertible, where can we find \(T^{-1}\in\L(H)\), it is quite a large algebra. Can we express \(T^{-1}\) in terms of \(T\)?
+The following question is very natural to ask. Let \(T\in\L(H)\) be invertible, where can we find \(T^{-1}\in\L(H)\)? It is quite a large \emph{algebra}. Can we express \(T^{-1}\) in terms of \(T\)?
+
+\begin{definition}
+  A closed \emph{\(*\)-subalgebra} of \(\L(H)\) is a closed subset \(\mathcal{A}\subset\L(H)\) satisfying \begin{enumerate}
+    \item \(0\in\mathcal{A}\),
+    \item If \(S,T\in\mathcal{A}\) and \(\a,\b\in\C\), then \[
+      \a T + \b S\in \mathcal{A}, \quad S T\in \mathcal{A}
+    \]
+    \item If \(T\in\mathcal{A}\), then \(T^*\in\mathcal{A}\).
+  \end{enumerate}
+\end{definition}
+
+\pagebreak
 \begin{proposition}
-    Let \(T\in\L(H)\) be invertible, and \(A\) be the closed \(*\)-star subsequence of \(\L(A)\).
+    Let \(T\in\GL(H)\) and \(\mathcal{A}\) be the closed \(*\)-subalgebra generated by \(T\), i.e.\ the smallest closed \(*\)-subalgebra of \(\L(H)\) containing \(T\). Then we have \(T^{-1}\in\mathcal{A}\).
 \end{proposition}
-
-Next, we go to the general case, \(T^{-1}(T^*)^{-1} = (T^*T)^{-1}\in A\), then \[
-    T^{-1} = T^{-1},\quad (T^*)^{-1}T^*\in A,\quad T^*\in A.
-\]
-
-\section{*-algebra}
-
-\begin{definition}
-  A \emph{\(*\)-algebra} is an algebra \(A\) equipped with a map
-  \[
-    *\colon A\to A,\qquad a\mapsto a^*,
+\begin{proof}
+  Choose \(\lda > 0\) such that \(\|1 - \lda T^*T\| < 1\), note that \[
+    \lda T^*T = 1 - (1 - \lda T^*T)
+    \implies (\lda T^*T)^{-1} = \sum_{k=0}^\infty (1 - \lda T^*T)^k,
+  \] then we can write \[
+    T^{-1} = (T^*T)^{-1}T^* = \lda\sum_{k=0}^\infty (1 - \lda T^*T)^k T^* \in \mathcal{A}.
   \]
-  called an \emph{involution}, such that for all \(a,b\in A\) and \(\lambda\in\C\),
-  \[
-    (a+b)^*=a^*+b^*,\qquad
-    (\lambda a)^*=\overline{\lambda}a^*,\qquad
-    (ab)^*=b^*a^*,\qquad
-    (a^*)^*=a.
-  \]
-\end{definition}
+  Now it remains to justify the choice of \(\lda\).
+  \begin{roof}
+    Since \(T^*T\) is self-adjoint, by Lemma~\ref{lem:sa_norm}, we should show \[
+      \sup_{\|x\| = 1} |\< (1 - \lda T^*T)x,x\>| < 1.
+    \]
+    Put \(\lda = \dfrac{1}{\|T\|^2}\) and choose by Lemma~\ref{lem:sa_GL} \(c > 0\) such that \(\|Tx\|\geq c\|x\|\).
+    Now for \(\|x\| = 1\), \[
+      \begin{tikzpicture}
+        \node at (-3.2,0) {
+          \(
+            \<(1 - \lda T^*T)x,x\>
+            = \<x,x\> - \<\lda T^*Tx,x\>
+            = \|x\| - \lda\|Tx\|^2
+          \)
+        };
+        \node[rotate=-90] at (0,-0.75) {
+          \(
+            =\joinrel=
+          \)
+        };
+        \node at (1.4,-1.5) {
+          \(
+            0 \leq 1 - \dfrac{\|Tx\|^2}{\|T\|^2} \leq 1 - \dfrac{c^2\cancelto{1}{\|x\|^2}}{\|T\|^2}.
+          \)
+        };
+      \end{tikzpicture}
+    \]
+    Then indeed \(|\<(1 - \lda T^*T)x,x\>| = \<(1 - \lda T^*T)x,x\> \leq 1 - \dfrac{c^2}{\|T\|^2}\).
+  \end{roof}
+\end{proof}
 
-\begin{example}
-  Let \(H\) be a complex Hilbert space. Then \(\L(H)\), with composition as multiplication and the adjoint as involution, is a \(*\)-algebra. Indeed,
-  \[
-    (S+T)^*=S^*+T^*,\qquad
-    (\lambda T)^*=\overline{\lambda}T^*,\qquad
-    (ST)^*=T^*S^*,\qquad
-    (T^*)^*=T,
-  \]
-\end{example}
-
-\begin{definition}
-  Let \(A\) be a \(*\)-algebra. A nonempty subset \(B\subseteq A\) is a \emph{\(*\)-subalgebra} of \(A\) if, for all \(b,c\in B\) and \(\lambda\in\C\),
-  \[
-    b+c\in B,\qquad \lambda b\in B,\qquad bc\in B,\qquad b^*\in B.
-  \]
-
-  For a subset \(S\subseteq A\), the \emph{\(*\)-subalgebra generated by \(S\)}, is the minimal \(*\)-subalgebra of \(A\) containing \(S\), denoted by \(*\operatorname{-alg}_A(S)\).
-\end{definition}
+Here \(T^*T\) played an important role other than being self-adjoint, it enjoyed the property \[
+    \<T^*Tx,x\> = \<Tx,Tx\> = \|Tx\|^2 \geq 0,
+\] which is called \emph{positivity}. In fact, we can define a partial order on self-adjoint operators by positivity.
 
 \section{Positive Operators}
 
-Throughout the section, let \(H\) be a complex Hilbert space.
-
 \begin{definition}
-    We say \(T\in\L(H)\) \emph{positive} if \[
-        \<Tx,x\> \geq 0\quad\forall x\in H.
+    We say \(T\in\linop(H)\) \emph{positive} if \[
+        \<Tx,x\> \geq 0\qquad\forall x\in H.
     \]
     For two self-adjoint operators \(T, S\), we say \(T\geq S\) if \(T - S\geq 0\).
 \end{definition}
-Now, if \(T\) is positive, we automatically have \(T = T^*\), i.e. \(T\) is self-adjoint.
-
-\begin{lemma}
-Let \(T\in\GL(H)\), then \(T^{-1}\in *\operatorname{-alg}_{\L(H)}(\{T,I\})\).
-\end{lemma}
-\begin{proof}
-    Take \(\lda = \frac{1}{\|T\|^2}\), for \(\|x\| = 1\), we have
-    
-\[
-\begin{tikzpicture}[
-  every node/.style={inner sep=0pt, outer sep=0pt}
-]
-  % The two vertically aligned expressions
-  \node (top) {
-    $\displaystyle
-      \left\langle x,x \right\rangle
-      - \left\langle \lambda T^2x,x \right\rangle
-    $
-  };
-
-  \node (bottom) [xshift=4pt,below=10mm of top] {
-    $\displaystyle
-      1-\frac{\lVert Tx\rVert^2}{\lVert T\rVert^2}
-    $
-  };
-
-\draw[line width=0.4pt]
-  ([xshift=-11pt,yshift=-1mm]top.south) --
-  ([xshift=-15pt,yshift= 1mm]bottom.north);
-
-\draw[line width=0.4pt]
-  ([xshift=-9pt,yshift=-1mm]top.south) --
-  ([xshift=-13pt,yshift= 1mm]bottom.north);
-
-  % Remaining parts, with ordinary mathematical spacing
-  \node[anchor=base east] at (top.base west) {
-    $\displaystyle
-      \left\langle (1-\lambda T^2)x,x \right\rangle = {}
-    $
-  };
-
-  \node[anchor=base east] at (bottom.base west) {
-    $\displaystyle 0 \le {}$
-  };
-
-  \node[anchor=base west] at (bottom.base east) {
-    $\displaystyle
-       \le
-      1-\frac{c^2\cancelto{1}{\lVert x\rVert^2}}
-             {\lVert T\rVert^2}
-      <1
-    $
-  };
-\end{tikzpicture}
-\]
-Then \((\lda T^2)^{-1}\in A\), so \(T\in A\) and hence \[
-  T^{-1} = (T^2)^{-1}T \in A.
-\]
-\end{proof}
-
-The following result is very useful, we can compare the basic properties about the spectrum of positive operators with the real numbers.
-\begin{proposition}\
+Now, if \(T\geq 0\), we automatically have \(T = T^*\), i.e. \(T\) is self-adjoint.
+The following result is very useful, we can compare the basic properties about the spectrum of positive operators with positive real numbers.
+\begin{proposition}
+  Let \(T\in\linop(H)\).
     \begin{enumerate}
-        \item If \(T\geq 0\), then \(T + 1\in GL(H)\).
+        \item If \(T\geq 0\), then \(T + 1\in\GL(H)\).
         \item If \(T = T^*\), then \(\sgm(T)\subset\R\).
         \item If \(T\geq 0\), then \(\sgm(T) \subset [0,\infty)\).
     \end{enumerate}
@@ -2871,93 +3082,92 @@ The following result is very useful, we can compare the basic properties about t
     \begin{enumerate}
         \item Note that for all \(x\in H\), \begin{align*}
             \|(1 + T)x\|^2
-            &= \<(1 + T)x, (1 + T)x\> \\
-            &= \<x,x\> + \<Tx,Tx\> + \<Tx,Tx\> + \<x,Tx\>
-            = \|x\|^2 + \|Tx\|^2 + 2\<Tx,x\> \geq \|x\|^2.
-        \end{align*}
-        \item We show \(T - i\in GL(H)\), so \(i\not\in\sgm(T)\). Note that \begin{align*}
-            (T - i)^*(T - i) = (T + i)(T - i) = T^2 + 1\in GL(H)
-        \end{align*} by \((i)\) since \(T^2\geq 0\).
-        Then there is \(S\in\L(H)\) such that \[
-            [S(T - i)^*](T - i) = I.
-        \] Similarly, \(T - i\) has right inverse.
+            = \|x\|^2 + \|Tx\|^2 + 2\<Tx,x\> \geq \|x\|^2,
+        \end{align*} then follow Lemma~\ref{lem:sa_GL}.
+        \item We first show \(i\not\in\sgm(T)\), i.e.\ \(T - i\in\GL(H)\). By \((i)\), we have \begin{align*}
+            (T - i)^*(T - i) = (T + i)(T - i) = T^2 + 1\in\GL(H),
+        \end{align*} so \(T - i\) has a left inverse. A similar argument shows that \(T - i\) has a right inverse.
 
-        Now, in general, put \(\lda = a + ib\), \(b\neq 0\), note that \begin{align*}
+        In general, for \(\lda = a + bi\), \(b\neq 0\), we have \begin{align*}
+            \Big(\frac{T - a}{b}\Big)^* = \Big(\frac{T - a}{b}\Big)
+            \implies
             T - \lda = T - a - ib
-            = b\Big(\frac{T - a}{b} - i\Big)
-        \end{align*} so \((T - \lda)^{-1}\) exists.
+            = b\Big(\frac{T - a}{b} - i\Big)\in \GL(H).
+        \end{align*}
 
-        \item By \((ii)\), \(\sgm(T)\subset\R\). If \(\lda < 0\), then \[
-            T - \lda = (-\lda)(\frac{T}{-\lda} + 1),
-        \] where \(\frac{T}{-\lda} > 0\). Then follow \((i)\).
+        \item By \((ii)\), \(\sgm(T)\subset\R\). For \(\lda < 0\), by \((i)\), we have \[
+            \frac{T}{-\lda} > 0 \implies T - \lda = -\lda\Big(\frac{T}{-\lda} + 1\Big)\in \GL(H). \qedhere
+        \]
     \end{enumerate}
 \end{proof}
 
 The converse of \((ii)\) does not hold in general.
 \begin{example}
-    Consider \(T = \begin{pmatrix}
-        1 & 1 \\
-        0 & 0
-    \end{pmatrix}\), then \(T^* = \begin{pmatrix}
-        1 & 0 \\
-        1 & 0
-    \end{pmatrix}\). By triangularization, we see \(\sgm(T)\subset\{0,1\}\subset\R\), but since \(T\neq T^*\), it is not self-adjoint.
+  Consider \[
+    T = \begin{pmatrix}
+      1 & 1 \\
+      0 & 0
+    \end{pmatrix},\quad
+    T^* = \begin{pmatrix}
+      1 & 0 \\
+      1 & 0
+    \end{pmatrix}.
+  \] By triangularization, we see \(\sgm(T)\subset\{0,1\}\subset\R\), but since \(T\neq T^*\).
 \end{example}
 
 \begin{theorem}
-    Let \(T\in\L(H)\) be self-adjoint, put \[
-        M(T) := \sup_{\|x\| = 1} \<Tx,x\>, \qquad m(T) := \inf_{\|x\| = 1} \<Tx,x\>.
-    \]
-    Then \begin{enumerate}
-        \item \(\|T\| = \max\{|m|,|M|\}\),
-        \item \(\{m, M\}\subset\sgm(T)\),
-        \item \(\sgm(T)\subset [m,M]\).
-    \end{enumerate}
+  Let \(T\in\linop(H)\) be self-adjoint, put \[
+    m(T) := \inf_{\|x\| = 1} \<Tx,x\>, \qquad
+    M(T) := \sup_{\|x\| = 1} \<Tx,x\>.
+  \]
+  Then \begin{enumerate}
+    \item \(\|T\| = \max\{|m|,|M|\}\),
+    \item \(\{m, M\}\subset\sgm(T)\),
+    \item \(\sgm(T)\subset [m,M]\).
+  \end{enumerate}
 \end{theorem}
 \begin{proof}
     \begin{enumerate}
-        \item Note that \(\<Tx,x\>\leq \|T\|\) for all \(\|x\| = 1\), then \(M(T)\leq \|T\|\). Also, \(m(T) = M(-T) \leq \|-T\| = \|T\|\). Then \[
+        \item By Lemma~\ref{lem:sa_norm}, \(\|T\| = \sup_{\|x\|=1} |\<Tx,x\>|\) we have \[
             -\|T\| \leq m(T) \leq M(T) \leq \|T\|,
-        \] so \[
-            \max\{|m|, |M|\} \leq \|T\|.
-        \]
+        \] showing \(\max\{|m|, |M|\} \leq \|T\|\).
         \begin{itemize}
             \item If \(|m(T)|\leq|M(T)|\), we have \begin{align*}
-                -|M| \leq -|m(T)| \leq m(T) \leq \<Tx,x\> \leq M(T) \leq |M|,
-            \end{align*} therefore \[
+                -|M(T)| \leq -|m(T)| \leq m(T) \leq \<Tx,x\> \leq M(T) \leq |M(T)|,
+            \end{align*} therefore by Lemma~\ref{lem:sa_norm}, \[
                 \|T\| = \sup_{\|x\| = 1} |\<Tx,x\>| \leq |M|.
             \]
-            \item If \(|m(T)|\geq|M(T)|\), consider \(-T\), we have \[
+            \item If \(|m(T)|\geq|M(T)|\), we have \[
                 m(-T) = -M(T), \qquad M(-T) = -m(T).
-            \] The result follows.
+            \] The result follows the previous case.
         \end{itemize}
 
-        \item We claim \(M\in\sgm(T)\), i.e.\ \(T - M\notin GL(H)\), i.e. \[
+        \item We show \(M\in\sgm(T)\), i.e.\ \(T - M\notin\GL(H)\), by Lemma~\ref{lem:sa_GL}, it suffices to show \[
             \inf_{\|x\| = 1} \|(T - M)x\| = 0.
         \]
-        Note that there exists \((x_n)_n\) with \(\|x_n\| = 1\) such that \[
-            \<Tx_n,x_n\> \longrightarrow M(T).
+        Choose \((x_n)_n\) with \(\|x_n\| = 1\) such that \[
+            \<Tx_n,x_n\> \longrightarrow \sup_{\|x\| = 1} \<Tx,x\> = M(T).
         \]
-        Consider \begin{align*}
-            \|(T - M)x_n\|^2 &= \|Tx_n\|^2 - 2\<Tx_n,x_n\>M + M^2 \\
-            &\leq \|T\|^2 + M^2 - 2\<Tx_n,x_n\>M.
-        \end{align*}
         \begin{itemize}
-            \item If \(T\geq 0\), by \((i)\), we have \(0\leq m\leq M = \|T\|\). Then \(T - M\not\in GL(H)\), so \(M\in\sgm(T)\).
-            \item In general, note that for \(\|x\| = 1\), \begin{align*}
-                \<M(T)x,x\>&\geq \<Tx,x\> \\
-                \<(M(T) - T)x,x\> &= 0 \\
-                M\Big(M(T) - T\Big)&\in\sgm(M - T) = M - \sgm(T).
-            \end{align*}
+            \item If \(T\geq 0\), then \(\|T\| = M\), we have \begin{align*}
+            \|(T - M)x_n\|^2 &= \|Tx_n\|^2 + M^2 - 2\<Tx_n,x_n\>M \\
+            &\leq M^2 + M^2 - 2\<Tx_n,x_n\>M \xrightarrow{n\to\infty} 0
+        \end{align*} indeed, so \(T - M\not\in \GL(H)\), i.e.\ \(M\in\sgm(T)\).
+            \item In general, for \(\|x\| = 1\), \[
+              \<M(T)x,x\> = M(T)\geq \<Tx,x\> \implies \<(M(T) - T)x,x\>\geq 0 \implies M(T) - T\geq 0.
+            \]
+            Then \[
+              M\Big(M(T) - T\Big) \in\sgm(M(T) - T) = M(T) - \sgm(T).
+            \]
         \end{itemize}
         Now, for \(m(T)\), we have \[
             m(T) = -M(-T)\in -\sgm(-T) = \sgm(T).
         \]
-        \item Since \(\<(T-m)x,x\> \geq 0\) for all \(x\in H\), we have \(T - m\geq 0\), so \[
-            \sgm(T) - m = \sgm(T - m) \subset [0,\infty),
+        \item Note that \[
+          T - m\geq 0 \implies \sgm(T) - m = \sgm(T - m) \subset [0,\infty),
         \] so \(\sgm(T) \subset [m,\infty)\).
-        Similarly, \(M - T\geq 0\), so \[
-            M - \sgm(T) = \sgm(M - T) \subset [0,\infty),
+        Similarly, we have \[
+            M - T\geq 0 \implies M - \sgm(T) = \sgm(M - T) \subset [0,\infty),
         \] so \(\sgm(T)\subset [0,M]\).
     \end{enumerate}
 \end{proof}
